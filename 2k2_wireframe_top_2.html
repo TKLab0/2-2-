@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2K2 GROUP — ワイヤーフレーム（トップページ）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #E8650A;
+  --orange-light: #FFF3EB;
+  --orange-mid: #F4894A;
+  --dark: #1A1208;
+  --warm-gray: #F7F3EE;
+  --text: #2C2013;
+  --muted: #8C7A68;
+  --todo: #E8650A;
+  --todo-bg: #FFF3EB;
+  --todo-border: #F4894A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--warm-gray);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* === TODO バッジ === */
+.todo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--todo-bg);
+  border: 1.5px dashed var(--todo-border);
+  color: var(--todo);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 4px;
+  vertical-align: middle;
+  letter-spacing: 0.05em;
+}
+
+.todo-block {
+  background: var(--todo-bg);
+  border: 1.5px dashed var(--todo-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  color: var(--todo);
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.todo-block::before { content: "📌 要確認 →"; font-weight: 700; }
+
+/* === ヘッダー === */
+header {
+  background: var(--dark);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px;
+  color: #fff;
+  letter-spacing: 0.12em;
+}
+
+.logo span {
+  color: var(--orange);
+}
+
+nav { display: flex; gap: 28px; }
+
+nav a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  transition: color 0.2s;
+}
+
+nav a:hover { color: var(--orange); }
+
+.header-line {
+  background: var(--orange);
+  height: 3px;
+  width: 100%;
+}
+
+/* === ヒーロー === */
+.hero {
+  position: relative;
+  background: var(--dark);
+  height: 520px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #1A1208 40%, #3D2508 100%);
+  opacity: 0.95;
+}
+
+.hero-photo-placeholder {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 55%;
+  background: #2C2013;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hero-photo-placeholder .ph-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.3);
+  font-size: 22px;
+}
+
+.hero-photo-placeholder p {
+  color: rgba(255,255,255,0.3);
+  font-size: 12px;
+}
+
+.hero-photo-placeholder .todo {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.hero-content {
+  position: relative;
+  padding: 0 60px;
+  z-index: 2;
+  max-width: 520px;
+}
+
+.hero-label {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 38px;
+  color: #fff;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.hero-title em {
+  color: var(--orange);
+  font-style: normal;
+}
+
+.hero-sub {
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  margin-bottom: 32px;
+  line-height: 1.8;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: #fff;
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  letter-spacing: 0.06em;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover { background: var(--orange-mid); }
+
+.btn-line {
+  background: #06C755;
+  color: #fff;
+  padding: 14px 32px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-block;
+  letter-spacing: 0.06em;
+  margin-left: 12px;
+  position: relative;
+}
+
+.btn-line .todo {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  white-space: nowrap;
+}
+
+/* === セクション共通 === */
+section {
+  padding: 72px 40px;
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 28px;
+  color: var(--dark);
+  margin-bottom: 40px;
+  line-height: 1.4;
+}
+
+/* === お知らせ帯 === */
+.news-bar {
+  background: var(--orange);
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.news-bar-label {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.news-bar-items {
+  display: flex;
+  gap: 24px;
+  overflow: hidden;
+}
+
+.news-tag {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.news-bar-item {
+  color: rgba(255,255,255,0.9);
+  font-size: 13px;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* === 店舗グリッド === */
+.shops-section {
+  background: #fff;
+}
+
+.shops-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.shop-card {
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--warm-gray);
+  border: 0.5px solid rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+
+.shop-card:hover { transform: translateY(-4px); }
+
+.shop-card-photo {
+  height: 180px;
+  background: #D8CDBF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #8C7A68;
+  font-size: 12px;
+  position: relative;
+}
+
+.shop-card-photo .ph-label {
+  font-size: 11px;
+  color: #8C7A68;
+}
+
+.shop-card-photo .todo {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 10px;
+}
+
+.shop-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: var(--dark);
+  color: #fff;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.shop-badge.out { background: #666; }
+
+.shop-card-body {
+  padding: 16px;
+}
+
+.shop-card-name {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.shop-card-type {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.shop-card-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.shop-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sns-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #E4D9CE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  position: relative;
+}
+
+.sns-icon .todo {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 9px;
+}
+
+.shop-link {
+  font-size: 12px;
+  color: var(--orange);
+  text-decoration: none;
+  margin-left: auto;
+}
+
+/* タマゴサンドカード — 新規追加強調 */
+.shop-card.new-entry {
+  border: 2px solid var(--orange);
+}
+
+.new-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+/* === キッチンカー === */
+.kitchencar-section {
+  background: var(--warm-gray);
+}
+
+.kitchencar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-item {
+  background: #fff;
+  border-radius: 8px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-left: 4px solid var(--orange);
+}
+
+.event-date {
+  text-align: center;
+  min-width: 48px;
+}
+
+.event-date .month {
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.event-date .day {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.event-info .name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dark);
+}
+
+.event-info .place {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.event-ph {
+  background: #fff;
+  border-radius: 8px;
+  border: 1.5px dashed var(--todo-border);
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--todo);
+  font-size: 13px;
+}
+
+/* === LINE / SNS CTA === */
+.cta-section {
+  background: var(--dark);
+  text-align: center;
+  padding: 64px 40px;
+}
+
+.cta-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 26px;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.cta-sub {
+  color: rgba(255,255,255,0.55);
+  font-size: 14px;
+  margin-bottom: 36px;
+}
+
+.cta-btns {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cta-line-btn {
+  background: #06C755;
+  color: #fff;
+  padding: 16px 40px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.cta-line-btn .todo {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  white-space: nowrap;
+}
+
+.cta-insta-btn {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  padding: 16px 40px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  position: relative;
+}
+
+.cta-insta-btn .todo {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  white-space: nowrap;
+}
+
+/* === お知らせ === */
+.news-section {
+  background: #fff;
+}
+
+.news-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.news-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 0.5px solid rgba(0,0,0,0.08);
+  text-decoration: none;
+  color: var(--text);
+}
+
+.news-date {
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 90px;
+}
+
+.news-cat {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cat-new { background: var(--orange-light); color: var(--orange); }
+.cat-event { background: #EDF4FF; color: #1B5DC9; }
+.cat-sns { background: #F0FDF0; color: #166534; }
+
+.news-title {
+  font-size: 14px;
+  color: var(--dark);
+}
+
+/* === アクセス（まとめ） === */
+.access-section {
+  background: var(--warm-gray);
+}
+
+.access-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.access-card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.access-map-ph {
+  height: 120px;
+  background: #D8CDBF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.access-card-body {
+  padding: 14px 16px;
+}
+
+.access-card-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.access-card-addr {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* === ハンバーガーメニュー === */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav-drawer {
+  display: none;
+  position: fixed;
+  top: 67px;
+  left: 0;
+  right: 0;
+  background: var(--dark);
+  z-index: 99;
+  flex-direction: column;
+  padding: 8px 0 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.nav-drawer.open { display: flex; }
+
+.nav-drawer a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 15px;
+  padding: 14px 28px;
+  border-bottom: 0.5px solid rgba(255,255,255,0.06);
+  letter-spacing: 0.06em;
+}
+
+.nav-drawer a:last-child { border-bottom: none; }
+
+/* LINE固定ボタン（スマホ） */
+.line-fab {
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #06C755;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 50px;
+  z-index: 200;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(6,199,85,0.35);
+  align-items: center;
+  gap: 6px;
+}
+
+/* === フッター === */
+footer {
+  background: var(--dark);
+  padding: 48px 40px 24px;
+  color: rgba(255,255,255,0.5);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.footer-logo {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 20px;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.footer-logo span { color: var(--orange); }
+
+.footer-copy {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  margin-top: 32px;
+  border-top: 0.5px solid rgba(255,255,255,0.1);
+  padding-top: 20px;
+  text-align: center;
+}
+
+.footer-nav { display: flex; flex-direction: column; gap: 8px; }
+.footer-nav a {
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 13px;
+}
+.footer-nav a:hover { color: var(--orange); }
+
+/* === 凡例 === */
+.legend {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #fff;
+  border: 1px solid var(--todo-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  z-index: 999;
+}
+
+.legend-title {
+  font-weight: 700;
+  color: var(--todo);
+  margin-bottom: 6px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* === レスポンシブ（スマホ） === */
+@media (max-width: 768px) {
+  header { padding: 0 20px; }
+  nav { display: none; }
+  .hamburger { display: flex; }
+  .line-fab { display: flex; }
+  .legend { bottom: 80px; right: 12px; left: 12px; font-size: 11px; }
+  .hero { height: auto; min-height: 420px; flex-direction: column; }
+  .hero-photo-placeholder { position: relative; width: 100%; height: 200px; }
+  .hero-content { padding: 32px 24px 40px; max-width: 100%; }
+  .hero-title { font-size: 26px; }
+  .btn-primary, .btn-line { display: block; text-align: center; margin: 0 0 12px 0; padding: 14px 20px; }
+  .btn-line .todo { position: static; display: block; margin-bottom: 6px; white-space: normal; }
+  .news-bar { padding: 12px 16px; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .news-bar-items { flex-direction: column; gap: 6px; }
+  .news-bar-item { white-space: normal; font-size: 12px; }
+  section { padding: 48px 20px; }
+  .section-title { font-size: 22px; margin-bottom: 28px; }
+  .shops-grid { grid-template-columns: 1fr; gap: 16px; }
+  .kitchencar-inner { grid-template-columns: 1fr; gap: 24px; }
+  .event-ph { height: 140px; }
+  .cta-section { padding: 48px 20px 80px; }
+  .cta-title { font-size: 20px; }
+  .cta-btns { flex-direction: column; align-items: stretch; }
+  .cta-line-btn, .cta-insta-btn { justify-content: center; padding: 16px 24px; }
+  .cta-line-btn .todo, .cta-insta-btn .todo { position: static; display: block; margin-bottom: 6px; white-space: normal; }
+  .news-item { flex-wrap: wrap; gap: 6px; }
+  .news-date { min-width: auto; width: 100%; }
+  .news-title { font-size: 13px; }
+  .access-grid { grid-template-columns: 1fr; gap: 14px; }
+  footer { padding: 40px 20px 100px; }
+  .footer-inner { flex-direction: column; gap: 24px; }
+  .footer-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .shops-grid { grid-template-columns: repeat(2, 1fr); }
+  .access-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-title { font-size: 30px; }
+  .hero-content { padding: 0 36px; }
+  section { padding: 56px 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- 凡例 -->
+<div class="legend">
+  <div class="legend-title">📌 凡例</div>
+  <div class="legend-item"><span class="todo" style="font-size:9px">要確認</span> 情報を埋める必要あり</div>
+  <div class="legend-item" style="font-size:11px; color:#8C7A68">灰色エリア → 写真プレースホルダー</div>
+</div>
+
+<!-- ヘッダー -->
+<header>
+  <div class="logo">2K<span>2</span> GROUP</div>
+  <nav>
+    <a href="#">店舗紹介</a>
+    <a href="#">キッチンカー</a>
+    <a href="#">お知らせ</a>
+    <a href="#">採用情報</a>
+    <a href="#">会社概要</a>
+    <a href="#">お問い合わせ</a>
+  </nav>
+  <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- スマホ用ドロワーナビ -->
+<nav class="nav-drawer" id="nav-drawer">
+  <a href="#">店舗紹介</a>
+  <a href="#">キッチンカー・イベント</a>
+  <a href="#">お知らせ</a>
+  <a href="#">採用情報</a>
+  <a href="#">会社概要</a>
+  <a href="#">お問い合わせ</a>
+</nav>
+
+<!-- LINE固定ボタン（スマホ） -->
+<a href="#" class="line-fab">
+  📲 LINE で問い合わせ
+  <span class="todo" style="font-size:9px; position:static; display:inline">URL後日</span>
+</a>
+<div class="header-line"></div>
+
+<!-- ヒーロー -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-photo-placeholder">
+    <div class="todo">要確認：各店舗のメイン写真（高解像度）</div>
+    <div class="ph-icon">📷</div>
+    <p>ヒーロー写真エリア</p>
+    <p style="font-size:11px; color:rgba(255,255,255,0.2)">推奨：1920×1080px</p>
+  </div>
+  <div class="hero-content">
+    <p class="hero-label">2K2 Group — Himeji / Taishi</p>
+    <h1 class="hero-title">笑顔を生み出す<br><em>食</em>の空間へ</h1>
+    <p class="hero-sub">姫路・太子を中心に6つの店舗を展開。<br>美味しいものがあれば、笑顔が生まれる。</p>
+    <a href="#" class="btn-primary">店舗を見る</a>
+    <a href="#" class="btn-line">
+      <span class="todo">要確認：LINE公式URL</span>
+      📲 LINEで問い合わせ
+    </a>
+  </div>
+</div>
+
+<!-- お知らせ帯 -->
+<div class="news-bar">
+  <span class="news-bar-label">NEWS</span>
+  <div class="news-bar-items">
+    <div class="news-bar-item"><span class="news-tag">新商品</span> タマゴサンド製作所 新メニュー登場</div>
+    <div class="news-bar-item"><span class="news-tag">イベント</span> キッチンカー出店情報（仮テキスト）</div>
+    <div class="news-bar-item"><span class="news-tag">お知らせ</span> 年末年始の営業時間について</div>
+  </div>
+</div>
+
+<!-- 店舗一覧 -->
+<section class="shops-section">
+  <div class="section-label">Our Shops</div>
+  <div class="section-title">グループ店舗紹介</div>
+  <div class="shops-grid">
+
+    <!-- やきとり駅 -->
+    <div class="shop-card">
+      <div class="shop-card-photo">
+        <div class="todo">要確認：最新写真</div>
+        <div style="font-size:28px">🍢</div>
+        <span class="ph-label">やきとり駅 外観・料理写真</span>
+        <span class="shop-badge">姫路市南条</span>
+      </div>
+      <div class="shop-card-body">
+        <div class="shop-card-name">やきとり駅</div>
+        <div class="shop-card-type">焼鳥・居酒屋</div>
+        <div class="shop-card-desc">秘伝のタレを使用した焼鳥が自慢。掘りごたつ式個室でファミリー・宴会にも対応。</div>
+        <div class="shop-card-footer">
+          <a href="#" class="sns-icon" title="Instagram">📷<span class="todo">URL後日</span></a>
+          <a href="#" class="shop-link">詳細を見る →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pigeon Plus+ -->
+    <div class="shop-card">
+      <div class="shop-card-photo">
+        <div class="todo">要確認：最新写真</div>
+        <div style="font-size:28px">🕊</div>
+        <span class="ph-label">Pigeon Plus+ 店内・料理写真</span>
+        <span class="shop-badge">姫路市西二階町</span>
+      </div>
+      <div class="shop-card-body">
+        <div class="shop-card-name">Pigeon Plus+</div>
+        <div class="shop-card-type">イタリアン・宴会</div>
+        <div class="shop-card-desc">女子会・誕生日会・歓送迎会に。プロジェクター完備・貸切対応。</div>
+        <div class="shop-card-footer">
+          <a href="#" class="sns-icon" title="Instagram">📷<span class="todo">URL後日</span></a>
+          <a href="#" class="shop-link">詳細を見る →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 神楽豆腐 -->
+    <div class="shop-card">
+      <div class="shop-card-photo">
+        <div class="todo">要確認：最新写真</div>
+        <div style="font-size:28px">🧋</div>
+        <span class="ph-label">神楽豆腐 商品・店内写真</span>
+        <span class="shop-badge">姫路市飾西</span>
+      </div>
+      <div class="shop-card-body">
+        <div class="shop-card-name">神楽豆腐</div>
+        <div class="shop-card-type">豆腐スイーツ・テイクアウト</div>
+        <div class="shop-card-desc">台湾生まれの豆花スイーツ。町家の雰囲気でゆっくり一息。テイクアウト・贈答品にも。</div>
+        <div class="shop-card-footer">
+          <a href="#" class="sns-icon" title="Instagram">📷<span class="todo">URL後日</span></a>
+          <a href="#" class="shop-link">詳細を見る →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 鶏子゛屋 -->
+    <div class="shop-card">
+      <div class="shop-card-photo">
+        <div class="todo">要確認：最新写真</div>
+        <div style="font-size:28px">🥚</div>
+        <span class="ph-label">鶏子゛屋 店内・料理写真</span>
+        <span class="shop-badge">太子町</span>
+      </div>
+      <div class="shop-card-body">
+        <div class="shop-card-name">鶏子゛屋</div>
+        <div class="shop-card-type">鶏料理・居酒屋・ランチ</div>
+        <div class="shop-card-desc">濃厚黄身の醤油漬けなど鶏と卵の逸品。ランチ営業あり。半個室のお座敷でプライベート感も。</div>
+        <div class="shop-card-footer">
+          <a href="#" class="sns-icon" title="Instagram">📷<span class="todo">URL後日</span></a>
+          <a href="#" class="shop-link">詳細を見る →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MA蔵BA -->
+    <div class="shop-card">
+      <div class="shop-card-photo">
+        <div class="todo">要確認：最新写真</div>
+        <div style="font-size:28px">🍲</div>
+        <span class="ph-label">MA蔵BA 店内・料理写真</span>
+        <span class="shop-badge out">大分市</span>
+      </div>
+      <div class="shop-card-body">
+        <div class="shop-card-name">MA蔵BA</div>
+        <div class="shop-card-type">居酒屋・モツ鍋</div>
+        <div class="shop-card-desc">一次会〜三次会まで。モツ鍋・馬刺し・おでんと幅広い居酒屋メニュー。カウンター1人OKのアットホームな空間。</div>
+        <div class="shop-card-footer">
+          <a href="#" class="sns-icon" title="Instagram">📷<span class="todo">URL後日</span></a>
+          <a href="#" class="shop-link">詳細を見る →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- タマゴサンド製作所（新規） -->
+    <div class="shop-card new-entry">
+      <div class="shop-card-photo" style="background:#FFF3EB">
+        <div class="new-badge">NEW</div>
+        <div class="todo">要確認：最新写真</div>
+        <div style="font-size:28px">🥪</div>
+        <span class="ph-label" style="color:#8C7A68">タマゴサンド製作所 写真</span>
+        <span class="shop-badge" style="background:var(--orange)">太子町</span>
+      </div>
+      <div class="shop-card-body">
+        <div class="shop-card-name">タマゴサンド製作所</div>
+        <div class="shop-card-type">テイクアウト・無人販売・キッチンカー</div>
+        <div class="shop-card-desc">新鮮卵をたっぷり使ったタマゴサンドを手作りで。無人販売・キッチンカーで出張販売も。</div>
+        <div class="shop-card-footer">
+          <a href="#" class="sns-icon" title="Instagram">📷<span class="todo">URL後日</span></a>
+          <a href="#" class="shop-link">詳細を見る →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- キッチンカー・イベント情報 -->
+<section class="kitchencar-section">
+  <div class="section-label">Kitchen Car & Events</div>
+  <div class="section-title">キッチンカー出店情報</div>
+  <div class="kitchencar-inner">
+    <div>
+      <div class="event-list">
+        <div class="event-item">
+          <div class="event-date"><div class="month">May</div><div class="day">10</div></div>
+          <div class="event-info">
+            <div class="name">〇〇マルシェ（仮）</div>
+            <div class="place">📍 姫路市 〇〇公園</div>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date"><div class="month">May</div><div class="day">17</div></div>
+          <div class="event-info">
+            <div class="name">〇〇マーケット（仮）</div>
+            <div class="place">📍 太子町 〇〇会場</div>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-date"><div class="month">May</div><div class="day">24</div></div>
+          <div class="event-info">
+            <div class="name">イベント名（仮）</div>
+            <div class="place">📍 場所（仮）</div>
+          </div>
+        </div>
+      </div>
+      <div class="todo-block" style="margin-top:16px">イベント情報はWordPressのカスタム投稿で管理。E田さん側で随時追加できるようにします。</div>
+    </div>
+    <div class="event-ph">
+      <div>🚐</div>
+      <span>キッチンカー写真エリア</span>
+      <span class="todo">要確認：キッチンカー写真</span>
+    </div>
+  </div>
+</section>
+
+<!-- LINE / SNS CTA -->
+<section class="cta-section">
+  <div class="section-label" style="color:rgba(255,255,255,0.4)">Follow & Contact</div>
+  <div class="cta-title">最新情報をチェックしよう</div>
+  <div class="cta-sub">LINEで最新クーポン・イベント情報をお届け。<br>Instagramで各店のリアルな雰囲気をお楽しみください。</div>
+  <div class="cta-btns">
+    <a href="#" class="cta-line-btn">
+      <span class="todo">要確認：LINE公式アカウントURL</span>
+      📲 LINE友だち追加
+    </a>
+    <a href="#" class="cta-insta-btn">
+      <span class="todo">要確認：グループInstagramURL</span>
+      📸 Instagramをフォロー
+    </a>
+  </div>
+</section>
+
+<!-- お知らせ -->
+<section class="news-section">
+  <div class="section-label">News & Topics</div>
+  <div class="section-title">お知らせ</div>
+  <div class="news-inner">
+    <div class="news-list">
+      <a class="news-item" href="#">
+        <span class="news-date">2026.04.20</span>
+        <span class="news-cat cat-new">新商品</span>
+        <span class="news-title">タマゴサンド製作所に新メニューが登場しました（仮）</span>
+      </a>
+      <a class="news-item" href="#">
+        <span class="news-date">2026.04.15</span>
+        <span class="news-cat cat-event">イベント</span>
+        <span class="news-title">【キッチンカー】5月の出店スケジュールを公開しました（仮）</span>
+      </a>
+      <a class="news-item" href="#">
+        <span class="news-date">2026.04.10</span>
+        <span class="news-cat cat-sns">SNS更新</span>
+        <span class="news-title">鶏子゛屋のInstagramを更新しました（仮）</span>
+      </a>
+      <a class="news-item" href="#">
+        <span class="news-date">2026.04.01</span>
+        <span class="news-cat cat-event">お知らせ</span>
+        <span class="news-title">Pigeon Plus+ ゴールデンウィーク営業時間のご案内（仮）</span>
+      </a>
+    </div>
+    <div class="todo-block">お知らせカテゴリ：新商品 / イベント / SNS更新 / お知らせ の4分類。E田さん側で随時投稿できるCMS設定にします。</div>
+  </div>
+</section>
+
+<!-- アクセス -->
+<section class="access-section">
+  <div class="section-label">Access</div>
+  <div class="section-title">店舗アクセス</div>
+  <div class="access-grid">
+    <div class="access-card">
+      <div class="access-map-ph">📍 Google Map（やきとり駅）</div>
+      <div class="access-card-body">
+        <div class="access-card-name">やきとり駅</div>
+        <div class="access-card-addr">姫路市南条2丁目138<br>17:00〜 月〜木・日祝</div>
+      </div>
+    </div>
+    <div class="access-card">
+      <div class="access-map-ph">📍 Google Map（Pigeon Plus+）</div>
+      <div class="access-card-body">
+        <div class="access-card-name">Pigeon Plus+</div>
+        <div class="access-card-addr">姫路市西二階町39<br>11:00〜 月〜日</div>
+      </div>
+    </div>
+    <div class="access-card">
+      <div class="access-map-ph">📍 Google Map（神楽豆腐）</div>
+      <div class="access-card-body">
+        <div class="access-card-name">神楽豆腐</div>
+        <div class="access-card-addr">姫路市飾西60-1<br>10:00〜17:00 木〜日祝</div>
+      </div>
+    </div>
+    <div class="access-card">
+      <div class="access-map-ph">📍 Google Map（鶏子゛屋）</div>
+      <div class="access-card-body">
+        <div class="access-card-name">鶏子゛屋</div>
+        <div class="access-card-addr">揖保郡太子町88<br>ランチ11:00〜 / 夜17:00〜</div>
+      </div>
+    </div>
+    <div class="access-card">
+      <div class="access-map-ph">📍 Google Map（MA蔵BA）</div>
+      <div class="access-card-body">
+        <div class="access-card-name">MA蔵BA</div>
+        <div class="access-card-addr">大分県大分市都町2-4-22<br>19:00〜翌5:00</div>
+      </div>
+    </div>
+    <div class="access-card" style="border:2px solid var(--orange)">
+      <div class="access-map-ph" style="background:#FFF3EB; color:#8C7A68">📍 Google Map（タマゴサンド製作所）</div>
+      <div class="access-card-body">
+        <div class="access-card-name">タマゴサンド製作所 <span style="font-size:10px;color:var(--orange);font-weight:700">NEW</span></div>
+        <div class="access-card-addr">揖保郡太子町佐用岡651-1<br>木〜日祝 10:00〜売切終了</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- フッター -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">2K<span>2</span> GROUP</div>
+      <p style="font-size:12px; margin-top:4px">姫路・太子・大分に展開する飲食グループ</p>
+      <div class="todo-block" style="margin-top:12px; font-size:11px">要確認：会社住所・代表電話番号・法人名</div>
+    </div>
+    <div class="footer-nav">
+      <a href="#">店舗紹介</a>
+      <a href="#">キッチンカー・イベント</a>
+      <a href="#">お知らせ</a>
+      <a href="#">採用情報</a>
+      <a href="#">会社概要</a>
+      <a href="#">プライバシーポリシー</a>
+      <a href="#">お問い合わせ</a>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px">
+      <a href="#" style="color:rgba(255,255,255,0.4); font-size:13px">📸 Instagram（グループ公式）<span class="todo" style="font-size:9px; margin-left:6px">URL後日</span></a>
+      <a href="#" style="color:#06C755; font-size:13px; font-weight:700">📲 LINE公式アカウント<span class="todo" style="font-size:9px; margin-left:6px">URL後日</span></a>
+    </div>
+  </div>
+  <div class="footer-copy">© 2026 株式会社2K2. All Rights Reserved.</div>
+</footer>
+
+<script>
+const btn = document.getElementById('hamburger');
+const drawer = document.getElementById('nav-drawer');
+btn.addEventListener('click', () => {
+  btn.classList.toggle('open');
+  drawer.classList.toggle('open');
+});
+drawer.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    btn.classList.remove('open');
+    drawer.classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
